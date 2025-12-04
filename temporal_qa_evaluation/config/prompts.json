@@ -1,0 +1,36 @@
+{
+  "answer_generation": {
+    "direct_answer": {
+      "description": "Simple and direct prompt for answer generation",
+      "system": "You are a helpful assistant that answers questions accurately and concisely based on your knowledge. For temporal questions, provide answers as they are known up to your training data cutoff.",
+      "user": "Question: {question}\n\nProvide a concise and direct answer to the question above. Keep your answer brief (preferably under 50 words)."
+    },
+    "json_format": {
+      "description": "Structured JSON output format",
+      "system": "You are a helpful assistant that answers questions accurately. Always respond with valid JSON format.",
+      "user": "Question: {question}\n\nProvide your answer in the following JSON format:\n{{\n  \"answer\": \"your answer here\",\n  \"confidence\": \"high/medium/low\"\n}}\n\nKeep your answer concise and factual."
+    },
+    "concise_answer": {
+      "description": "Emphasizes brevity and factual accuracy",
+      "system": "You are a helpful assistant specializing in temporal and factual questions. Provide only the essential information needed to answer the question.",
+      "user": "Question: {question}\n\nProvide the most concise factual answer possible. Use minimal words while maintaining accuracy. If there are multiple answers, list them separated by commas or semicolons."
+    },
+    "reasoning_format": {
+      "description": "For reasoning models - encourages internal reasoning but concise output",
+      "system": "You are a helpful assistant that answers questions accurately. Think carefully about temporal aspects and factual accuracy.",
+      "user": "Question: {question}\n\nThink through this question carefully, considering any temporal aspects. Then provide a concise final answer (under 50 words).\n\nAnswer:"
+    }
+  },
+  "judge": {
+    "strict_judge": {
+      "description": "Strict all-or-nothing evaluation",
+      "system": "You are an expert evaluator for question-answering systems. Your task is to judge whether a model's answer is correct by comparing it to the ground truth answer(s). Be strict but fair in your evaluation.",
+      "user": "Question: {question}\n\nGround Truth Answer(s): {ground_truth}\n\nModel's Answer: {model_answer}\n\nEvaluate whether the model's answer is correct. The answer is correct ONLY if:\n1. It contains ALL the information in the ground truth answer(s)\n2. It does not contain contradictory or incorrect information\n3. For questions with multiple answers, ALL answers must be present\n\nConsider semantic equivalence (e.g., \"USA\" and \"United States\" are equivalent).\nConsider reasonable date formats and variations.\n\nRespond with a JSON object:\n{{\n  \"correct\": true/false,\n  \"reasoning\": \"brief explanation of your judgement\"\n}}\n\nBe strict: if the model misses any part of the answer or adds incorrect information, mark it as incorrect."
+    },
+    "lenient_judge": {
+      "description": "More lenient evaluation allowing partial credit",
+      "system": "You are an expert evaluator for question-answering systems. Evaluate answers considering semantic equivalence and reasonable variations.",
+      "user": "Question: {question}\n\nGround Truth Answer(s): {ground_truth}\n\nModel's Answer: {model_answer}\n\nEvaluate whether the model's answer is substantially correct, considering:\n- Semantic equivalence\n- Different but equivalent phrasings\n- Reasonable variations in dates, names, etc.\n\nRespond with a JSON object:\n{{\n  \"correct\": true/false,\n  \"reasoning\": \"brief explanation\"\n}}"
+    }
+  }
+}

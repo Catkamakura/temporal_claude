@@ -1,0 +1,99 @@
+# Configuration for Temporal QA Evaluation Project
+
+# Sampling configuration
+sampling:
+  samples_per_dataset: 100  # Number of questions to sample from each dataset
+  random_seed: 42
+
+# LLM API configurations
+llm_apis:
+  # OpenAI-compatible APIs
+  openai:
+    api_key: ${OPENAI_API_KEY}  # Set via environment variable
+    base_url: "https://api.openai.com/v1"
+    models:
+      - "gpt-4o"
+      - "gpt-4o-mini"
+      - "gpt-3.5-turbo"
+
+  gemini:
+    api_key: ${GEMINI_API_KEY}
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+    models:
+      - "gemini-1.5-pro"
+      - "gemini-1.5-flash"
+
+  kimi:
+    api_key: ${KIMI_API_KEY}
+    base_url: "https://api.moonshot.cn/v1"
+    models:
+      - "moonshot-v1-8k"
+      - "moonshot-v1-32k"
+
+  # Local vLLM server (OpenAI-compatible)
+  vllm:
+    base_url: "http://localhost:8000/v1"
+    api_key: "EMPTY"  # vLLM doesn't require API key
+    models:
+      - "Qwen/Qwen2.5-72B-Instruct"
+      - "deepseek-ai/DeepSeek-V3"
+      - "mistralai/Mixtral-8x7B-Instruct-v0.1"
+
+# Generation parameters
+generation:
+  temperature: 0.0  # Use 0 for deterministic outputs
+  max_tokens: 100  # Maximum tokens for answer generation
+  top_p: 1.0
+  seed: 42
+
+# Reasoning model parameters (for models that support thinking)
+reasoning_generation:
+  temperature: 0.0
+  max_tokens: 100
+  max_completion_tokens: 100  # For reasoning models
+  top_p: 1.0
+  seed: 42
+
+# Judge configuration
+judge:
+  model: "gpt-4o"  # Model to use for judging
+  api_type: "openai"  # Which API to use
+  temperature: 0.0
+  max_tokens: 50
+
+# Datasets configuration
+datasets:
+  timeqa:
+    path: "data/raw/timeqa"
+    enabled: true
+
+  multitq:
+    path: "data/raw/multitq"
+    enabled: true
+
+  newsqa:
+    path: "data/raw/newsqa"
+    enabled: true
+
+  exaqt:
+    path: "data/raw/exaqt"
+    enabled: true
+
+  faith:
+    path: "data/raw/faith"
+    enabled: true
+
+# Output paths
+output:
+  unified_dataset: "data/unified/temporal_qa_unified.jsonl"
+  responses: "outputs/responses"
+  judgements: "outputs/judgements"
+  statistics: "outputs/statistics"
+
+# Prompt templates to use (reference to prompts.json)
+prompts:
+  answer_generation:
+    - "direct_answer"
+    - "json_format"
+    - "concise_answer"
+  judge: "strict_judge"
